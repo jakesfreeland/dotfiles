@@ -9,5 +9,4 @@
 	      "C-<tab>" #'other-window)
   (keybind "C-x v c" magit-clone)
   (remove-hook 'magit-status-sections-hook 'magit-insert-tags-header)
-  (remove-hook 'magit-status-sections-hook 'magit-insert-status-headers)
-  (remove-hook 'magit-revision-sections-hook 'magit-insert-revision-headers))
+  (remove-hook 'magit-status-sections-hook 'magit-insert-status-headers))
