@@ -21,6 +21,9 @@
 	      ;; * Navigation
 	      "navigation-setup.el"
 
+	      ;; * Searching
+	      "search-setup.el"
+
 	      ;; * Editing
 	      "editing-setup.el"
 
@@ -55,6 +58,9 @@
 	      ;; * Email
 	      ;; "mail-setup.el"
 
+	      ;; * Calendar
+	      "calendar-setup.el"
+
 	      ;; * Terminal
 	      "terminal-setup.el"
 
@@ -68,12 +74,13 @@
 	      ;; * * natural
 	      ;; "plaintext-setup.el"
 	      ;; "writing-setup.el"
-	      ;; "notes-setup.el"
+	      ;; "zettelkasten-setup.el"
 	      ;; "poem-setup.el"
+	      ;; "books-setup.el"
 
 	      ;; * * markup
 	      ;; "markdown-setup.el"
-	      ;; "org-setup.el"
+	      "org-setup.el"
 	      ;; "lilypond-setup.el"
 
 	      ;; * * plaintext data
@@ -86,6 +93,7 @@
 	      "c-family-setup.el"
 	      ;; "d-setup.el"
 	      ;; "elisp-setup.el"
+              "go-setup.el"
 	      ;; "haskell-setup.el"
 	      ;; "html-setup.el"
 	      ;; "js-setup.el"
@@ -122,10 +130,12 @@
 	      ;; * Consult
 	      "consult-setup.el"
 
-	      "mode-line-setup.el"
-
 	      ;; * Activities
-	      "activities-setup.el"))
+	      "activities-setup.el"
+
+              ;; * Mode line customization
+              ;;   Must be last so modes are properly diminished.
+              "mode-line-setup.el"))
 
 ;; M-x customize
 (setq custom-file (locate-user-emacs-file "custom-vars.el"))

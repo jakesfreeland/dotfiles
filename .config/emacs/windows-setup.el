@@ -19,13 +19,20 @@
 
 (use-package emacs
   :config
-  (keybinds "C-x 2" split-window-below-and-focus
-	    "C-x 3" split-window-right-and-focus
-	    "M-o" switch-to-previous-window
-	    "S-C-i" enlarge-window
-	    "S-C-d" shrink-window))
+  ;; Easy window switch
+  (keybinds "M-o" switch-to-previous-window
+            "C-x 2" split-window-below-and-focus
+            "C-x 3" split-window-right-and-focus
+            "C-S-i" enlarge-window
+            "C-S-d" shrink-window
+	    "C-S-M-i" enlarge-window-horizontally
+            "C-S-M-d" shrink-window-horizontally))
 
 (use-package ace-window
   :config
-  (keybinds "C-z w" ace-window
-	    "C-z C-w" ace-swap-window))
+  (keybinds "C-z C-w" ace-window
+            "C-z M-w" ace-swap-window))
+
+;; Easy "kill buffer and window" binding
+(keybind "C-z k" (==> (kill-buffer)
+		      (delete-window)))

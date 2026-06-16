@@ -14,8 +14,8 @@
    "C-z t" ef-themes-select
    "C-z C-t" ef-themes-toggle)
 
-  (when-mac (setq ef-themes-to-toggle
-		  '(ef-day ef-symbiosis))))
+  (setq ef-themes-to-toggle
+	'(ef-reverie ef-dream)))
 
 (require-theme 'ef-themes)
 
@@ -23,12 +23,11 @@
 
 (require-theme 'doric-themes)
 
-(when-mac (load-theme 'ef-symbiosis t))
-(when-linux (load-theme 'ef-winter t))
+(load-theme 'ef-winter t)
 
 ;; Bigger font
 (when-mac (set-face-attribute 'default nil :height 200))
-(when-linux (set-face-attribute 'default nil :height 130))
+(when-linux (set-face-attribute 'default nil :height 120))
 
 ;; Easy command to change font size
 (defun set-font-height-in-pts (pts)

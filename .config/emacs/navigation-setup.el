@@ -5,6 +5,13 @@
 (use-package expand-region
   :bind ("C-=" . er/expand-region))
 
+(use-package god-mode
+  :bind (("<escape>" . god-mode))
+  :config
+  (setq god-mode-enable-function-key-translation nil)
+  (add-to-list 'god-exempt-major-modes 'vterm-mode)
+  (add-to-list 'god-exempt-major-modes 'eat-semi-char-mode))
+
 (defun backward-whitespace (arg)
   (interactive "^p")
   (forward-whitespace (- arg)))
@@ -16,13 +23,6 @@
  "M-b" backward-whitespace
  "M-C-f" forward-word
  "M-C-b" backward-word)
-
-(use-package god-mode
-  :config
-  (setq god-mode-enable-function-key-translation nil)
-  (keybind "<escape>" #'god-mode)
-  (add-to-list 'god-exempt-major-modes 'vterm-mode)
-  (add-to-list 'god-exempt-major-modes 'eat-semi-char-mode))
 
 (use-package view
   :config
