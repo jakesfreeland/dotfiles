@@ -48,27 +48,24 @@
 ;; (add-to-list 'tramp-default-proxies-alist
 ;;              '("c.*\..*\.dev" nil "/podman:nflx-dev:%h:"))
 
-(add-to-list 'tramp-connection-properties
-             (list (regexp-quote "/podman:nflx-dev:")
-                   "remote-shell" "/usr/bin/zsh"))
+;; (add-to-list 'tramp-connection-properties
+;;              (list (regexp-quote "/podman:nflx-dev:")
+;;                    "remote-shell" "/usr/bin/zsh"))
 
 ;; Prevent formatting errors over ssh.
 (setq tramp-remote-process-environment '("TERM=xterm-256color"))
 
 ;; (add-to-list 'tramp-remote-process-environment "TERMINFO=''")
 ;; (setq tramp-terminal-type "xterm-256color")
-;; (setq tramp-remote-shell "")
 (setq eat-term-name "xterm-256color")
 ;; (setq eat-term-terminfo-directory "/home/jake/terminfo")
 ;; (setq tramp-encoding-shell "/usr/bin/zsh")
 
 (add-to-list 'eat-tramp-shells
-	     '("ssh" . "/bin/sh"))
+	     '("podman" . "/bin/bash"))
 
-;; (add-to-list 'eat-tramp-shells
-;; 	     '("podman" . "/bin/sh"))
-;; (add-to-list 'eat-tramp-shells
-;; 	     '("podman" . "/usr/bin/zsh"))
+(add-to-list 'tramp-remote-path "/home/jake/.local/bin")
+(setq claudemacs-program "~/.local/bin/claude")
 
 ;; Prevent formatting errors over podman.
 (setq tramp-sh-extra-args '(("\\(?:\\`\\|/\\)bash\\'" . "-noediting -norc -noprofile")
@@ -76,8 +73,6 @@
 
 (add-to-list 'vterm-tramp-shells
              '("podman" login-shell))
-
-;; (setq shell-file-name "/usr/bin/zsh")
 
 ;; (setq tramp-connection-local-default-shell-variables '((shell-file-name . "/bin/sh") (shell-command-switch . "-c")))
 

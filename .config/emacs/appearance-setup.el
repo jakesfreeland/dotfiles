@@ -6,16 +6,14 @@
 (use-package ef-themes
   :config
   (setq ef-melissa-dark-palette-overrides
-        '((prompt yellow-warmer))
-	ef-dream-palette-overrides
+	'((bg-search-lazy bg-cyan-intense)
+	  (fg-prompt yellow-warmer))
+        ef-dream-palette-overrides
 	'((prose-done green-warmer)))
 
   (keybinds
    "C-z t" ef-themes-select
-   "C-z C-t" ef-themes-toggle)
-
-  (setq ef-themes-to-toggle
-	'(ef-reverie ef-dream)))
+   "C-z C-t" ef-themes-toggle))
 
 (require-theme 'ef-themes)
 
@@ -26,8 +24,7 @@
 (load-theme 'ef-winter t)
 
 ;; Bigger font
-(when-mac (set-face-attribute 'default nil :height 200))
-(when-linux (set-face-attribute 'default nil :height 120))
+(set-face-attribute 'default nil :height 120)
 
 ;; Easy command to change font size
 (defun set-font-height-in-pts (pts)
@@ -56,3 +53,8 @@
 
 ;; Smooth scrolling
 (pixel-scroll-precision-mode 1)
+
+;; Remove annoying inverse-video effect in certain minibuffer text
+(when (facep 'read-multiple-choice-face)
+  (set-face-attribute 'read-multiple-choice-face nil
+                      :inverse-video nil))

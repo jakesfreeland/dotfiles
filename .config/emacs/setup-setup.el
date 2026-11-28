@@ -3,12 +3,20 @@
 ;;;
 
 ;; Platform:
+
+(defcustom myOs "linux"
+  "Variable used to guard settings that only work on Linux or MacOs."
+  :type 'string)
+
+(if (eq system-type 'darwin)
+    (setq myOs "mac"))
+
 (defmacro when-mac (then)
-  `(when (eq system-type 'darwin)
+  `(when (string-equal myOs "mac")
      ,then))
 
 (defmacro when-linux (then)
-  `(when (eq system-type 'gnu/linux)
+  `(when (string-equal myOs "linux")
      ,then))
 
 ;; Constants:

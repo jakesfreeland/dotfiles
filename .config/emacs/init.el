@@ -31,6 +31,9 @@
 	      ;;  (Killing and Yanking)
 	      "copy-paste-setup.el"
 
+	      ;; * Registers
+	      "registers-setup.el"
+
 	      ;; * Appearance
 	      "appearance-setup.el"
 
@@ -88,8 +91,8 @@
 
 	      ;; * * programming
 	      ;; "programming-setup.el"
+	      "debug-setup.el"
 	      "documentation-setup.el"
-	      "tree-sitter-setup.el"
 	      "c-family-setup.el"
 	      ;; "d-setup.el"
 	      ;; "elisp-setup.el"
@@ -99,12 +102,9 @@
 	      ;; "js-setup.el"
 	      ;; "lisp-setup.el"
 	      "lsp-setup.el"
-	      "debug-setup.el"
 	      ;; "ocaml-setup.el"
 	      ;; "python-setup.el"
-
-	      ;; * AI assistance
-	      "ai-setup.el"
+	      "syntax-highlighting-setup.el"
 
 	      ;; * Math
 	      ;; "math-setup.el"
@@ -135,7 +135,7 @@
 
               ;; * Mode line customization
               ;;   Must be last so modes are properly diminished.
-              "mode-line-setup.el"))
+	      "mode-line-setup.el"))
 
 ;; M-x customize
 (setq custom-file (locate-user-emacs-file "custom-vars.el"))
